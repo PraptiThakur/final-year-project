@@ -41,8 +41,8 @@ services:
         condition: service_healthy
 
     volumes:
-      - ./deployment_bundle/docker-test/outputs:/app/backend/AI_model/outputs
-      - ./backend/AI_model/data:/app/backend/AI_model/data:ro
+      - ./deployment_bundle/portable/outputs:/app/backend/AI_model/outputs
+      - ./deployment_bundle/portable/data:/app/backend/AI_model/data:ro
 
   frontend:
     build:
@@ -60,3 +60,4 @@ services:
 
 volumes:
   marineguard_postgres:
+
