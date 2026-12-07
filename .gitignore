@@ -130,3 +130,5 @@ deployment_bundle/
 *.sqlite3
 .env
 .env.*
+
+/MarineGuard_Data.zip
