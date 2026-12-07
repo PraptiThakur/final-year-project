@@ -1,0 +1,22 @@
+{
+  "image": "mumbai_satellite_overlay.png",
+  "scene_id": "S1D_IW_GRDH_1SDV_20261117T010237_20261117T010308_005500_00A83B_AA2E_COG",
+  "bounds": [
+    [
+      18.85112743364847,
+      72.57498371579064
+    ],
+    [
+      18.905916878418598,
+      72.63192077861389
+    ]
+  ],
+  "width": 640,
+  "height": 640,
+  "polarization": "VV",
+  "display_range_db": [
+    -30.0,
+    -10.0
+  ],
+  "georeferencing": "approximate five-GCP warp"
+}

@@ -1,5 +1,12 @@
 
-import { useState, useRef } from 'react'
+
+
+
+
+
+import SpillMonitoringMap from "../components/SpillMonitoringMap";
+
+import { useState, useRef, lazy, Suspense } from 'react'
 
 import {
   Activity,
@@ -24,6 +31,15 @@ import {
 } from 'lucide-react'
 
 import './Dashboard.css'
+
+const MarineGuardGlobalMap = lazy(() => import("./MarineGuardGlobalMap"));
+const MarineGuardIncidentReview = lazy(() => import("./MarineGuardIncidentReview"));
+const MarineGuardReporting = lazy(() => import("./MarineGuardReporting"));
+const MarineGuardIntelligence = lazy(() => import("./MarineGuardIntelligence"));
+const LiveSatelliteMonitoring = lazy(() => import("./LiveSatelliteMonitoring"));
+const SatelliteImagery = lazy(() => import("./SatelliteImagery"));
+const AIDetection = lazy(() => import("./AIDetection"));
+const MarineGuardPatternDashboard = lazy(() => import("./MarineGuardPatternDashboard"));
 
 // SIDEBAR NAVIGATION
 const navItems = [
@@ -152,7 +168,7 @@ function Topbar({ onMenu, onLogout }) {
         <span className="topbar-separator" />
 
         <span>
-          Satellite and data integrations pending
+          Satellite and marine intelligence workspace
         </span>
 
       </div>
@@ -233,9 +249,7 @@ function MetricCard({ item }) {
           {item.label}
         </span>
 
-        <strong className="metric-value">
-          —
-        </strong>
+        <strong className="metric-value">{"--"}</strong>
 
         <span className="metric-note">
           {item.note}
@@ -354,13 +368,13 @@ function OceanModel() {
         <div className="model-map-controls">
 
           <button aria-label="Zoom in">+</button>
-          <button aria-label="Zoom out">−</button>
-          <button aria-label="Reset map">◎</button>
+          <button aria-label="Zoom out">ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢</button>
+          <button aria-label="Reset map">ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â½</button>
 
         </div>
 
         <div className="model-map-bottom">
-          Geographic monitoring area · Awaiting imagery
+          Geographic monitoring area ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· Awaiting imagery
         </div>
 
       </div>
@@ -553,7 +567,7 @@ function ConservationPanel() {
 export default function Dashboard({ onLogout }) {
 
   const [active, setActive] = useState('Overview')
-  const [dashboardOpen, setDashboardOpen] = useState(false)
+  const [dashboardOpen, setDashboardOpen] = useState(true)
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const touchStartY = useRef(null)
@@ -762,48 +776,177 @@ export default function Dashboard({ onLogout }) {
 
               </div>
 
-              {/* FOUR LARGE METRIC CARDS */}
 
-              <div className="metrics-grid">
 
-                {metrics.map((item) => (
-                  <MetricCard
-                    key={item.label}
-                    item={item}
-                  />
-                ))}
+              
+{/* MARINEGUARD_OPTIMIZED_WORKSPACE */}
 
-              </div>
+{dashboardOpen && (
+  <Suspense fallback={
+    <div style={{
+      padding: 32,
+      background: "#ffffff",
+      borderRadius: 12,
+      color: "#164e63"
+    }}>
+      Loading workspace...
+    </div>
+  }>
 
-              {/* CENTRAL MODEL AND RIGHT PANELS */}
+    {active === 'Overview' && (
+      <div style={{
+        display: "grid",
+        gap: 16
+      }}>
 
-              <div className="main-grid">
+        <div style={{
+          background: "#ffffff",
+          borderRadius: 14,
+          padding: 24,
+          color: "#164e63"
+        }}>
 
-                <OceanModel />
+          <h2>MarineGuard Intelligence System</h2>
 
-                <div className="right-column">
+          <p>
+            Satellite-based oil spill detection,
+            vessel surveillance and incident investigation.
+          </p>
 
-                  <AlertPanel />
+        </div>
 
-                  <VesselPanel />
+        <div style={{
+          display: "grid",
+          gridTemplateColumns:
+            "repeat(auto-fit,minmax(210px,1fr))",
+          gap: 16
+        }}>
 
-                </div>
+          {[
+            ["Primary AI model", "SegFormer-B0"],
+            ["Test IoU", "74.43%"],
+            ["Test Dice Score", "85.34%"],
+            ["Test Recall", "88.59%"]
+          ].map(([label, value]) => (
+            <div key={label} style={{
+              background: "#ffffff",
+              borderRadius: 12,
+              padding: 22,
+              color: "#164e63"
+            }}>
+              <small>{label}</small>
 
-              </div>
+              <h2 style={{
+                fontSize: 28,
+                marginTop: 8
+              }}>
+                {value}
+              </h2>
+            </div>
+          ))}
 
-              {/* BOTTOM ANALYTICS PANELS */}
+        </div>
 
-              <div className="bottom-grid">
+        <p>
+          Model metrics are from held-out dataset evaluation.
+        </p>
 
-                <AnalyticsPanel />
+        <div style={{
+          display: "grid",
+          gridTemplateColumns:
+            "repeat(auto-fit,minmax(220px,1fr))",
+          gap: 16
+        }}>
 
-                <ActivityPanel />
+          {[
+            ["Live Monitoring", "Explore worldwide monitoring"],
+            ["Oil Spill Detection", "Inspect AI detection results"],
+            ["Vessel Tracking", "Explore vessel positions"],
+            ["Incident Reports", "Investigate candidate incidents"],
+            ["Satellite Imagery", "Browse satellite scenes"],
+            ["Analytics", "Review environmental intelligence"]
+          ].map(([label, description]) => (
+            <button
+              key={label}
+              onClick={() => setActive(label)}
+              style={{
+                padding: 24,
+                background: "#ffffff",
+                color: "#164e63",
+                border: "1px solid #cbd5e1",
+                borderRadius: 12,
+                textAlign: "left",
+                cursor: "pointer"
+              }}
+            >
+              <strong>{label}</strong>
+              <p>{description}</p>
+            </button>
+          ))}
 
-                <ConservationPanel />
+        </div>
 
-              </div>
+      </div>
+    )}
 
-              <footer className="dashboard-footer">
+    {active === 'Live Monitoring' && (
+      <MarineGuardGlobalMap
+        key="global-monitoring"
+        mode="monitoring"
+      />
+    )}
+
+    {active === 'Oil Spill Detection' && (
+      <>
+        <AIDetection />
+        <MarineGuardPatternDashboard />
+      </>
+    )}
+
+    {active === 'Vessel Tracking' && (
+      <MarineGuardGlobalMap
+        key="vessel-tracking"
+        mode="vessels"
+      />
+    )}
+
+    {active === 'Incident Reports' && (
+      <><MarineGuardReporting /><MarineGuardIncidentReview /></>
+    )}
+
+    {active === 'Satellite Imagery' && (
+      <SatelliteImagery />
+    )}
+
+    {active === 'Analytics' && (
+      <MarineGuardIntelligence />
+    )}
+
+    {active === 'Settings' && (
+      <div style={{
+        background: "#ffffff",
+        borderRadius: 12,
+        padding: 24,
+        color: "#164e63"
+      }}>
+
+        <h2>System Configuration</h2>
+
+        <p>Primary model: SegFormer-B0</p>
+        <p>Experimental model: SegFormer-B2</p>
+        <p>Prediction threshold: 0.5</p>
+        <p>Satellite source: Sentinel-1 SAR</p>
+        <p>Map provider: OpenStreetMap</p>
+        <p>Simulation and satellite data are stored separately.</p>
+        <p>Configuration is currently managed by backend scripts.</p>
+
+      </div>
+    )}
+
+  </Suspense>
+)}
+
+<footer className="dashboard-footer">
 
                 <span>
                   COASTAL SPILL MONITORING
@@ -826,3 +969,5 @@ export default function Dashboard({ onLogout }) {
     </div>
   )
 }
+
+

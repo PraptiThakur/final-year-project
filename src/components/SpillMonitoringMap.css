@@ -1,0 +1,60 @@
+﻿.spill-monitoring {
+  background: #102c49;
+  border-radius: 18px;
+  padding: 20px;
+  color: #fff;
+  min-width: 0;
+}
+
+.spill-monitoring-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.spill-monitoring-header h2 {
+  margin: 0;
+}
+
+.spill-monitoring-header span {
+  color: #fbbf24;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.spill-monitoring-map {
+  height: 420px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.spill-incident-details {
+  padding-top: 18px;
+}
+
+.spill-incident-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.spill-incident-actions button {
+  border: 1px solid #65d6e8;
+  background: transparent;
+  color: white;
+  border-radius: 8px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+
+.spill-incident-actions button.selected {
+  background: #2479b4;
+}
+
+.spill-monitoring .leaflet-container {
+  z-index: 0;
+}

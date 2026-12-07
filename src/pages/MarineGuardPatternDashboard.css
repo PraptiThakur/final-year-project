@@ -1,0 +1,31 @@
+﻿.mg-pattern-dashboard h2,
+.mg-pattern-dashboard h3,
+.mg-pattern-dashboard h4 {
+    color: #f1f5f9 !important;
+    font-weight: 600;
+}
+
+.mg-pattern-dashboard h2 {
+    font-size: 24px;
+}
+
+.mg-pattern-dashboard h3 {
+    font-size: 19px;
+}
+
+.mg-pattern-dashboard strong {
+    color: #e2e8f0;
+}
+
+.mg-pattern-dashboard button {
+    cursor: pointer;
+}
+
+.mg-pattern-dashboard button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.mg-pattern-dashboard select {
+    color-scheme: dark;
+}

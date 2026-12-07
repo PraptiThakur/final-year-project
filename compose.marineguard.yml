@@ -1,0 +1,62 @@
+services:
+
+  database:
+    image: postgres:16-alpine
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: marineguard_demo
+      POSTGRES_USER: marineguard_demo
+      POSTGRES_PASSWORD: marineguard_local_demo_only
+
+    volumes:
+      - marineguard_postgres:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U marineguard_demo -d marineguard_demo"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+
+    container_name: marineguard-backend
+    restart: unless-stopped
+
+    environment:
+      DATABASE_HOST: database
+      DATABASE_PORT: "5432"
+      DATABASE_NAME: marineguard_demo
+      DATABASE_USER: marineguard_demo
+      DATABASE_PASSWORD: marineguard_local_demo_only
+
+    expose:
+      - "8000"
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    volumes:
+      - ./deployment_bundle/docker-test/outputs:/app/backend/AI_model/outputs
+      - ./backend/AI_model/data:/app/backend/AI_model/data:ro
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+
+    container_name: marineguard-frontend
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:5174:80"
+
+    depends_on:
+      - backend
+
+volumes:
+  marineguard_postgres:

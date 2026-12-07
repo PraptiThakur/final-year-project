@@ -1,0 +1,319 @@
+﻿.live-sat-workspace {
+  margin-top: 24px;
+  color: #eaf8fc;
+}
+
+.live-sat-header,
+.live-sat-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.live-sat-header h2 {
+  font-size: 28px;
+  margin: 8px 0;
+  color: #f4fbff;
+}
+
+.live-sat-header p,
+.live-sat-card-header p {
+  color: #9bb8c8;
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.live-sat-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #39ded4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.live-sat-refresh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #008c88;
+  color: white;
+  border: 1px solid #1ebdb4;
+  border-radius: 10px;
+  padding: 12px 17px;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.live-sat-refresh:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.live-sat-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.live-sat-stat,
+.live-sat-map-card,
+.live-sat-list-card,
+.live-sat-ai-card,
+.live-sat-selected {
+  background: #102d40;
+  border: 1px solid #285167;
+  border-radius: 15px;
+  padding: 18px;
+}
+
+.live-sat-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.live-sat-stat svg {
+  color: #38ddd5;
+}
+
+.live-sat-stat span,
+.live-sat-selected-info span {
+  color: #9cbac8;
+  font-size: 12px;
+}
+
+.live-sat-stat strong {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.live-sat-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+  gap: 16px;
+}
+
+.live-sat-card-header {
+  margin-bottom: 15px;
+}
+
+.live-sat-card-header h3 {
+  margin: 0;
+  font-size: 17px;
+  color: #f4fbff;
+}
+
+.live-sat-card-header svg {
+  color: #3bdcd4;
+}
+
+.live-sat-map-tag {
+  background: #154a55;
+  border: 1px solid #257982;
+  color: #70e8df;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.live-sat-map {
+  height: 520px;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #153d4f;
+}
+
+.live-sat-map .leaflet-container {
+  z-index: 0;
+}
+
+.live-sat-map-footer {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  color: #9bb8c8;
+  font-size: 11px;
+}
+
+.live-sat-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 5px;
+}
+
+.live-sat-dot.cyan {
+  background: #00e3d5;
+}
+
+.live-sat-dot.blue {
+  background: #4c8fff;
+}
+
+.live-sat-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.live-sat-list {
+  max-height: 310px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.live-sat-scene {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #17394d;
+  color: #e8f5fb;
+  border: 1px solid #315469;
+  border-radius: 10px;
+  padding: 13px;
+  cursor: pointer;
+}
+
+.live-sat-scene.selected {
+  border-color: #2be0d4;
+  background: #1a4a56;
+}
+
+.live-sat-scene > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.live-sat-scene span,
+.live-sat-scene small {
+  color: #a3c0ce;
+  font-size: 12px;
+}
+
+.live-sat-scene-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.live-sat-ai-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  background: #183b4b;
+  padding: 17px;
+  border-radius: 10px;
+}
+
+.live-sat-ai-status svg {
+  color: #f6b45f;
+  flex-shrink: 0;
+}
+
+.live-sat-ai-status strong {
+  font-size: 14px;
+}
+
+.live-sat-ai-status p {
+  color: #a5bdca;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.live-sat-ai-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #72d9ce;
+  font-size: 12px;
+  margin-top: 16px;
+}
+
+.live-sat-selected {
+  margin-top: 16px;
+}
+
+.live-sat-selected > div:first-child > span {
+  color: #3edbd3;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.live-sat-selected h3 {
+  margin: 8px 0;
+}
+
+.live-sat-selected p {
+  color: #9cb9c9;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.live-sat-selected-info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 17px;
+}
+
+.live-sat-selected-info > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.live-sat-error {
+  color: #ffd0d0;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.live-sat-spin {
+  animation: live-sat-rotate 1s linear infinite;
+}
+
+@keyframes live-sat-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 1200px) {
+  .live-sat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .live-sat-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .live-sat-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .live-sat-stats,
+  .live-sat-selected-info {
+    grid-template-columns: 1fr;
+  }
+
+  .live-sat-map {
+    height: 380px;
+  }
+}

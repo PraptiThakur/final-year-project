@@ -1,10 +1,15 @@
 
 import { useState } from 'react'
+import { login, logout } from '../lib/auth'
 import './LandingPage.css'
 
 export default function LandingPage({ onLoginSuccess, onAdminLogin }) {
   const [showLogin, setShowLogin] = useState(false)
   const [showRegister, setShowRegister] = useState(false)
+  const [officerEmail, setOfficerEmail] = useState('')
+  const [officerPassword, setOfficerPassword] = useState('')
+  const [authError, setAuthError] = useState('')
+  const [authLoading, setAuthLoading] = useState(false)
 
   const openLogin = () => {
     setShowRegister(false)
@@ -16,12 +21,25 @@ export default function LandingPage({ onLoginSuccess, onAdminLogin }) {
     setShowRegister(false)
   }
 
-  const handleOfficerLogin = (event) => {
+  const handleOfficerLogin = async (event) => {
     event.preventDefault()
-    closeLogin()
+    setAuthError('')
+    setAuthLoading(true)
 
-    if (onLoginSuccess) {
-      onLoginSuccess()
+    try {
+      const user = await login(officerEmail, officerPassword)
+
+      if (user.role !== 'officer') {
+        await logout()
+        throw new Error('Please use the administrator login')
+      }
+
+      closeLogin()
+      onLoginSuccess?.(user)
+    } catch (error) {
+      setAuthError(error.message || 'Unable to sign in')
+    } finally {
+      setAuthLoading(false)
     }
   }
 
@@ -136,7 +154,9 @@ export default function LandingPage({ onLoginSuccess, onAdminLogin }) {
 
               <input
                 id="officer-id"
-                type="text"
+                type="email"
+                value={officerEmail}
+                onChange={(event) => setOfficerEmail(event.target.value)}
                 placeholder="Enter your officer ID or email"
                 autoComplete="username"
                 required
@@ -149,16 +169,25 @@ export default function LandingPage({ onLoginSuccess, onAdminLogin }) {
               <input
                 id="officer-password"
                 type="password"
+                value={officerPassword}
+                onChange={(event) => setOfficerPassword(event.target.value)}
                 placeholder="Enter your password"
                 autoComplete="current-password"
                 required
               />
 
+              {authError && (
+                <p role="alert" style={{ color: '#ef4444' }}>
+                  {authError}
+                </p>
+              )}
+
               <button
                 type="submit"
                 className="sign-in-button"
+                disabled={authLoading}
               >
-                Sign In
+                {authLoading ? 'Signing In...' : 'Sign In'}
               </button>
 
             </form>

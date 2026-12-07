@@ -1,41 +1,113 @@
-import { useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 
 import LandingPage from './pages/LandingPage'
 import Dashboard from './pages/Dashboard'
 import AdminLogin from './pages/AdminLogin'
 import AdminDashboard from './pages/AdminDashboard'
 
-export default function App() {
-  const [currentPage, setCurrentPage] = useState('landing')
+import { getCurrentUser, logout } from './lib/auth'
 
-  if (currentPage === 'dashboard') {
+export default function App() {
+  const [currentPage, setCurrentPage] = useState('loading')
+  const [user, setUser] = useState(null)
+
+  useEffect(() => {
+    let cancelled = false
+
+    async function restoreSession() {
+      try {
+        const currentUser = await getCurrentUser()
+
+        if (cancelled) return
+
+        setUser(currentUser)
+        setCurrentPage(
+          currentUser.role === 'admin'
+            ? 'admin-dashboard'
+            : 'dashboard'
+        )
+      } catch {
+        if (!cancelled) {
+          setUser(null)
+          setCurrentPage('landing')
+        }
+      }
+    }
+
+    restoreSession()
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  function handleOfficerLogin(authenticatedUser) {
+    if (!authenticatedUser || authenticatedUser.role !== 'officer') {
+      return
+    }
+
+    setUser(authenticatedUser)
+    setCurrentPage('dashboard')
+  }
+
+  function handleAdminLogin(authenticatedUser) {
+    if (!authenticatedUser || authenticatedUser.role !== 'admin') {
+      return
+    }
+
+    setUser(authenticatedUser)
+    setCurrentPage('admin-dashboard')
+  }
+
+  async function handleLogout() {
+    try {
+      await logout()
+    } catch (error) {
+      console.error('Logout failed:', error)
+      alert('Unable to sign out. Please try again.')
+      return
+    }
+
+    setUser(null)
+    setCurrentPage('landing')
+  }
+
+  if (currentPage === 'loading') {
     return (
-      <Dashboard
-        onLogout={() => setCurrentPage('landing')}
-      />
+      <main
+        style={{
+          minHeight: '100vh',
+          display: 'grid',
+          placeItems: 'center',
+          background: '#061b2c',
+          color: '#ffffff',
+        }}
+      >
+        Verifying MarineGuard session...
+      </main>
     )
+  }
+
+  if (currentPage === 'dashboard' && user?.role === 'officer') {
+    return <Dashboard onLogout={handleLogout} />
   }
 
   if (currentPage === 'admin-login') {
     return (
       <AdminLogin
-        onLoginSuccess={() => setCurrentPage('admin-dashboard')}
+        onLoginSuccess={handleAdminLogin}
         onBack={() => setCurrentPage('landing')}
       />
     )
   }
 
-  if (currentPage === 'admin-dashboard') {
-    return (
-      <AdminDashboard
-        onLogout={() => setCurrentPage('landing')}
-      />
-    )
+  if (currentPage === 'admin-dashboard' && user?.role === 'admin') {
+    return <AdminDashboard onLogout={handleLogout} />
   }
 
   return (
     <LandingPage
-      onLoginSuccess={() => setCurrentPage('dashboard')}
+      onLoginSuccess={handleOfficerLogin}
       onAdminLogin={() => setCurrentPage('admin-login')}
     />
   )
